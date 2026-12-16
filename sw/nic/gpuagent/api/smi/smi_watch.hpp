@@ -365,6 +365,10 @@ smi_watch_fill_power_fields (const amdsmi_gpu_metrics_t *metrics,
                                      UINT64_MAX :
                                      metrics->firmware_timestamp * 10;
     fields->system_clock_counter = metrics->system_clock_counter;
+    // activity accumulators, as is; same read as accumulation_counter so a
+    // consumer's delta ratio is exact
+    fields->gfx_activity_acc = metrics->gfx_activity_acc;
+    fields->mem_activity_acc = metrics->mem_activity_acc;
 }
 #endif    // AMD_SMI
 

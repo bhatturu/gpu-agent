@@ -217,7 +217,10 @@ typedef enum aga_gpu_watch_attr_id_e {
     // PMFW gpu_metrics timestamp and system clock counter, both in ns
     AGA_GPU_WATCH_ATTR_ID_FIRMWARE_TIMESTAMP                             = 141,
     AGA_GPU_WATCH_ATTR_ID_SYSTEM_CLOCK_COUNTER                           = 142,
-    AGA_GPU_WATCH_ATTRS_MAX                                              = 143,
+    // gpu_metrics activity accumulators, busy % added per firmware sample
+    AGA_GPU_WATCH_ATTR_ID_GFX_ACTIVITY_ACC                               = 143,
+    AGA_GPU_WATCH_ATTR_ID_MEM_ACTIVITY_ACC                               = 144,
+    AGA_GPU_WATCH_ATTRS_MAX                                              = 145,
 } aga_gpu_watch_attr_id_t;
 
 /// \brief    GPU watch attribute value type

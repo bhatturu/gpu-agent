@@ -136,6 +136,9 @@ aga_gpu_watch_attr_id_to_units (aga_gpu_watch_attr_id_t id)
     case AGA_GPU_WATCH_ATTR_ID_FIRMWARE_TIMESTAMP:
     case AGA_GPU_WATCH_ATTR_ID_SYSTEM_CLOCK_COUNTER:
         return std::string("ns");
+    case AGA_GPU_WATCH_ATTR_ID_GFX_ACTIVITY_ACC:
+    case AGA_GPU_WATCH_ATTR_ID_MEM_ACTIVITY_ACC:
+        return std::string("%");
     default:
         // ECC/PCIe/violation accumulated counters are dimensionless counts
         return std::string("");
@@ -185,6 +188,10 @@ aga_gpu_watch_attr_id_to_proto (aga_gpu_watch_attr_id_t id)
         return amdgpu::GPUWatchAttrId::GPU_WATCH_ATTR_ID_FIRMWARE_TIMESTAMP;
     case AGA_GPU_WATCH_ATTR_ID_SYSTEM_CLOCK_COUNTER:
         return amdgpu::GPUWatchAttrId::GPU_WATCH_ATTR_ID_SYSTEM_CLOCK_COUNTER;
+    case AGA_GPU_WATCH_ATTR_ID_GFX_ACTIVITY_ACC:
+        return amdgpu::GPUWatchAttrId::GPU_WATCH_ATTR_ID_GFX_ACTIVITY_ACC;
+    case AGA_GPU_WATCH_ATTR_ID_MEM_ACTIVITY_ACC:
+        return amdgpu::GPUWatchAttrId::GPU_WATCH_ATTR_ID_MEM_ACTIVITY_ACC;
     case AGA_GPU_WATCH_ATTR_ID_GPU_MEMORY_USAGE:
         return amdgpu::GPUWatchAttrId::GPU_WATCH_ATTR_ID_GPU_MEMORY_USAGE;
     case AGA_GPU_WATCH_ATTR_ID_ECC_CORRECT_TOTAL:

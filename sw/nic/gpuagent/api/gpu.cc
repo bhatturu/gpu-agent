@@ -332,6 +332,12 @@ gpu_entry::fill_gpu_watch_stats(aga_gpu_watch_attrs_t *stats) {
         case AGA_GPU_WATCH_ATTR_ID_SYSTEM_CLOCK_COUNTER:
             attr_val->long_val = stats_.system_clock_counter;
             break;
+        case AGA_GPU_WATCH_ATTR_ID_GFX_ACTIVITY_ACC:
+            attr_val->long_val = stats_.gfx_activity_acc;
+            break;
+        case AGA_GPU_WATCH_ATTR_ID_MEM_ACTIVITY_ACC:
+            attr_val->long_val = stats_.mem_activity_acc;
+            break;
         case AGA_GPU_WATCH_ATTR_ID_GPU_MEMORY_USAGE:
             attr_val->long_val = stats_.gpu_memory_usage;
             break;

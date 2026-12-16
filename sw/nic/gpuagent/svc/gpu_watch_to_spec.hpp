@@ -73,6 +73,10 @@ aga_gpu_watch_attr_id_to_api_spec (GPUWatchAttrId id)
         return AGA_GPU_WATCH_ATTR_ID_FIRMWARE_TIMESTAMP;
     case amdgpu::GPUWatchAttrId::GPU_WATCH_ATTR_ID_SYSTEM_CLOCK_COUNTER:
         return AGA_GPU_WATCH_ATTR_ID_SYSTEM_CLOCK_COUNTER;
+    case amdgpu::GPUWatchAttrId::GPU_WATCH_ATTR_ID_GFX_ACTIVITY_ACC:
+        return AGA_GPU_WATCH_ATTR_ID_GFX_ACTIVITY_ACC;
+    case amdgpu::GPUWatchAttrId::GPU_WATCH_ATTR_ID_MEM_ACTIVITY_ACC:
+        return AGA_GPU_WATCH_ATTR_ID_MEM_ACTIVITY_ACC;
     case amdgpu::GPUWatchAttrId::GPU_WATCH_ATTR_ID_GPU_MEMORY_USAGE:
         return AGA_GPU_WATCH_ATTR_ID_GPU_MEMORY_USAGE;
     case amdgpu::GPUWatchAttrId::GPU_WATCH_ATTR_ID_ECC_CORRECT_TOTAL:

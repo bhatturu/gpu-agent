@@ -201,6 +201,8 @@ static const aga_gpu_watch_attr_id_t k_power_attrs[] = {
     AGA_GPU_WATCH_ATTR_ID_ENERGY_CONSUMED,
     AGA_GPU_WATCH_ATTR_ID_FIRMWARE_TIMESTAMP,
     AGA_GPU_WATCH_ATTR_ID_SYSTEM_CLOCK_COUNTER,
+    AGA_GPU_WATCH_ATTR_ID_GFX_ACTIVITY_ACC,
+    AGA_GPU_WATCH_ATTR_ID_MEM_ACTIVITY_ACC,
 };
 
 /// attrs that each cost their own smi call and so are sampled less often
@@ -383,6 +385,8 @@ static uint64_t aga_gpu_watch_fields_t::* const k_power_fields[] = {
     &aga_gpu_watch_fields_t::energy_consumed,
     &aga_gpu_watch_fields_t::firmware_timestamp,
     &aga_gpu_watch_fields_t::system_clock_counter,
+    &aga_gpu_watch_fields_t::gfx_activity_acc,
+    &aga_gpu_watch_fields_t::mem_activity_acc,
 };
 static_assert((sizeof(k_power_fields) / sizeof(k_power_fields[0])) ==
                   k_num_power_attrs,

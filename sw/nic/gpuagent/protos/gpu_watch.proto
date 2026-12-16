@@ -204,6 +204,10 @@ enum GPUWatchAttrId {
   GPU_WATCH_ATTR_ID_FIRMWARE_TIMESTAMP                             = 141;
   // gpu_metrics system clock counter, in ns
   GPU_WATCH_ATTR_ID_SYSTEM_CLOCK_COUNTER                           = 142;
+  // gpu_metrics activity accumulators, busy % added per firmware sample;
+  // same read as GPU_WATCH_ATTR_ID_VIOLATION_CURRENT_ACC_COUNTER
+  GPU_WATCH_ATTR_ID_GFX_ACTIVITY_ACC                               = 143;
+  GPU_WATCH_ATTR_ID_MEM_ACTIVITY_ACC                               = 144;
 }
 
 // one element of an array-valued (indexed) watch attribute

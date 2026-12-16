@@ -292,6 +292,9 @@ typedef struct aga_gpu_watch_fields_s {
     uint64_t firmware_timestamp;
     /// gpu_metrics system clock counter (ns), bulk metrics read
     uint64_t system_clock_counter;
+    /// gpu_metrics activity accumulators
+    uint64_t gfx_activity_acc;
+    uint64_t mem_activity_acc;
 } aga_gpu_watch_fields_t;
 
 /// \brief    reset the fast-tier fields of a watch record to the NA sentinel
@@ -353,6 +356,8 @@ aga_gpu_watch_reset_power_fields (aga_gpu_watch_fields_t *wi)
     wi->energy_consumed = UINT64_MAX;
     wi->firmware_timestamp = UINT64_MAX;
     wi->system_clock_counter = UINT64_MAX;
+    wi->gfx_activity_acc = UINT64_MAX;
+    wi->mem_activity_acc = UINT64_MAX;
 }
 
 typedef struct aga_gpu_watch_db_s {

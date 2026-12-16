@@ -735,6 +735,8 @@ static const mock_power_field_t k_mock_power_fields[] = {
     { "firmware_timestamp",       &aga_gpu_watch_fields_t::firmware_timestamp },
     { "system_clock_counter",
       &aga_gpu_watch_fields_t::system_clock_counter },
+    { "gfx_activity_acc",         &aga_gpu_watch_fields_t::gfx_activity_acc },
+    { "mem_activity_acc",         &aga_gpu_watch_fields_t::mem_activity_acc },
 };
 
 /// smi-watcher thread instance
@@ -888,6 +890,9 @@ mock_power_fill_ (uint32_t gpu_idx, uint32_t period_ms,
     fields->viol_hbm_thermal_residency_acc = n / 10;
     fields->firmware_timestamp = mono_ns;
     fields->system_clock_counter = mono_ns;
+    // mock ~50 % gfx and ~20 % mem busy per accumulation tick
+    fields->gfx_activity_acc = n * 50;
+    fields->mem_activity_acc = n * 20;
     for (uint32_t i = 0; na_mask != 0; i++, na_mask >>= 1) {
         if (na_mask & 1) {
             fields->*k_mock_power_fields[i].field = UINT64_MAX;
